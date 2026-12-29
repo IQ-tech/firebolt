@@ -16,9 +16,9 @@ function isDate(
   const month = partialDate ? parseInt(parms[0], 10) : parseInt(parms[1], 10);
   const day = partialDate ? 1 : parseInt(parms[0], 10);
   const currentDate = new Date();
-  const currentYear = currentDate.getUTCFullYear();
-  const currentDay = currentDate.getUTCDate();
-  const currentMonth = currentDate.getUTCMonth() + 1;
+  const currentYear = currentDate.getFullYear();
+  const currentDay = currentDate.getDate();
+  const currentMonth = currentDate.getMonth() + 1;
 
   if (!isDayValid.run(day).isValid) {
     return new ValidationResult(false, 'Dia inválido');
@@ -38,9 +38,11 @@ function isDate(
   }
 
   const reference = new Date(year, month - 1, day);
-  const refYear = reference.getUTCFullYear();
-  const refDay = reference.getUTCDate();
-  const refMonth = reference.getUTCMonth() + 1;
+  // `reference` é meia-noite no fuso do aparelho: ler de volta em UTC reprova
+  // toda data em fuso a leste do UTC, onde essa meia-noite cai no dia anterior
+  const refYear = reference.getFullYear();
+  const refDay = reference.getDate();
+  const refMonth = reference.getMonth() + 1;
 
   if (refYear !== year || refMonth !== month || refDay !== day) {
     return new ValidationResult(false);
