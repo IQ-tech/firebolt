@@ -28,7 +28,7 @@ function isMinAge(value: string, properties: IsMinAgeProps): ValidationResult {
   const month = today.getMonth() - birthDate.getMonth();
   const isBirthdayThisMonth = month === 0;
   const notPassedBirthdayThisYear = month < 0;
-  const isBirthdayToday = today.getUTCDate() < birthDate.getUTCDate();
+  const isBirthdayToday = today.getDate() < birthDate.getDate();
   if (notPassedBirthdayThisYear || (isBirthdayToday && isBirthdayThisMonth)) {
     age -= 1;
   }
